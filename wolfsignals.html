@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WolfSignals</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#020408;color:#E8EDF5;font-family:Arial,sans-serif;min-height:100vh;}
+#lo{position:fixed;inset:0;z-index:200;background:#020408;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+#lo.h{display:none;}
+.lw{font-size:72px;}
+.lt{font-size:11px;color:#555;letter-spacing:3px;}
+.lb{width:200px;height:2px;background:#111;overflow:hidden;}
+.lf{height:100%;background:#F7931A;animation:lf 1.8s ease-in-out infinite;}
+@keyframes lf{0%{transform:translateX(-200px);}100%{transform:translateX(200px);}}
+header{padding:16px 24px;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#07090f;}
+.logo{font-size:22px;font-weight:900;color:#F7931A;letter-spacing:4px;}
+.logo span{color:#444;}
+.hright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.live{display:flex;align-items:center;gap:5px;font-size:9px;color:#00e676;letter-spacing:2px;border:1px solid rgba(0,230,118,.2);padding:4px 10px;}
+.ld{width:5px;height:5px;background:#00e676;border-radius:50%;animation:bk 1.4s infinite;}
+@keyframes bk{0%,100%{opacity:1;}50%{opacity:.3;}}
+.excl{background:rgba(247,147,26,.08);border:1px solid rgba(247,147,26,.25);padding:4px 12px;font-size:9px;color:#F7931A;letter-spacing:2px;}
+.ui{font-size:9px;color:#444;}
+.disc{background:rgba(247,147,26,.03);border-bottom:1px solid rgba(247,147,26,.08);padding:8px 24px;}
+.disc p{font-size:9px;color:#444;line-height:1.6;}
+.disc b{color:#F7931A;}
+main{padding:20px 24px;max-width:1300px;margin:0 auto;}
+.tfbar{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.tfl{font-size:9px;color:#444;letter-spacing:2px;}
+.tfbs{display:flex;gap:3px;}
+.tfb{font-size:9px;padding:4px 12px;border:1px solid #1a1a1a;background:none;color:#444;cursor:pointer;letter-spacing:1px;}
+.tfb.on{background:#F7931A;color:#000;border-color:#F7931A;}
+.rfb{font-size:9px;padding:4px 12px;border:1px solid #1a1a1a;background:none;color:#F7931A;cursor:pointer;letter-spacing:1px;}
+.lu{font-size:9px;color:#333;margin-left:auto;}
+.errb{background:rgba(255,23,68,.04);border:1px solid rgba(255,23,68,.2);padding:20px;text-align:center;margin-bottom:20px;display:none;}
+.errb p{font-size:10px;color:#ff1744;line-height:1.7;}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+.sc{background:#0d1018;border:1px solid #1a1a1a;overflow:hidden;}
+.sc::before{content:'';display:block;height:3px;}
+.sc.long{border-color:rgba(0,230,118,.3);}
+.sc.long::before{background:#00e676;}
+.sc.short{border-color:rgba(255,23,68,.3);}
+.sc.short::before{background:#ff1744;}
+.sc.wait::before{background:#333;}
+.ch2{padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:flex-start;}
+.asym{font-size:32px;font-weight:900;line-height:1;}
+.aname{font-size:8px;color:#444;letter-spacing:2px;margin-top:2px;}
+.sb{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.sico{font-size:24px;line-height:1;}
+.sl{font-size:18px;font-weight:900;letter-spacing:3px;}
+.long .sl{color:#00e676;}.short .sl{color:#ff1744;}.wait .sl{color:#444;}
+.ss{font-size:8px;letter-spacing:1px;}
+.long .ss{color:#00e676;}.short .ss{color:#ff1744;}.wait .ss{color:#444;}
+.cp2{padding:0 16px 10px;border-bottom:1px solid rgba(255,255,255,.04);}
+.pv{font-size:24px;font-weight:900;}
+.pc{font-size:9px;margin-left:6px;}
+.pc.pos{color:#00e676;}.pc.neg{color:#ff1744;}
+.ci{padding:10px 16px;}
+.ir{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.ir:last-child{border:none;}
+.in2{font-size:8px;color:#444;letter-spacing:1.5px;}
+.iv{font-size:9px;font-weight:700;}
+.iv.b{color:#00e676;}.iv.r{color:#ff1744;}.iv.n{color:#444;}
+.ips{display:flex;gap:2px;}
+.pip{width:7px;height:7px;border-radius:1px;}
+.pip.g{background:#00e676;}.pip.ro{background:#ff1744;}.pip.e{background:#1a1a1a;}
+.cf{padding:10px 16px;background:rgba(0,0,0,.3);display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.cbw{flex:1;}
+.cbl{font-size:7px;color:#333;letter-spacing:1px;margin-bottom:3px;}
+.cb{height:2px;background:#111;border-radius:1px;overflow:hidden;}
+.cbf{height:100%;border-radius:1px;transition:width 1s ease;}
+.long .cbf{background:#00e676;}.short .cbf{background:#ff1744;}.wait .cbf{background:#333;}
+.cpc{font-size:10px;font-weight:700;}
+.long .cpc{color:#00e676;}.short .cpc{color:#ff1744;}.wait .cpc{color:#444;}
+.ovs{background:#0d1018;border:1px solid #1a1a1a;padding:16px 20px;margin-bottom:16px;}
+.st{font-size:9px;color:#F7931A;letter-spacing:3px;margin-bottom:12px;}
+.og{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.oi{text-align:center;}
+.ov{font-size:24px;font-weight:900;line-height:1;}
+.ol{font-size:7px;color:#444;letter-spacing:1.5px;margin-top:3px;}
+.hs2{background:#0d1018;border:1px solid #1a1a1a;padding:16px 20px;}
+.hrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.hrow:last-child{border:none;}
+.ht{font-size:8px;color:#444;min-width:44px;}
+.ha{font-size:14px;font-weight:900;min-width:48px;}
+.hs{font-size:8px;font-weight:700;padding:2px 8px;min-width:52px;text-align:center;}
+.hs.l{background:rgba(0,230,118,.08);color:#00e676;border:1px solid rgba(0,230,118,.2);}
+.hs.s{background:rgba(255,23,68,.08);color:#ff1744;border:1px solid rgba(255,23,68,.2);}
+.hr3{font-size:8px;color:#444;flex:1;}
+.hres{font-size:9px;font-weight:700;color:#E8C96D;}
+@media(max-width:900px){.cg{grid-template-columns:1fr;}.og{grid-template-columns:1fr 1fr;}main,header{padding-left:14px;padding-right:14px;}}
+</style>
+</head>
+<body>
+<div id="lo"><div class="lw">🐺</div><div class="lt">CARGANDO SEÑALES EN VIVO...</div><div class="lb"><div class="lf"></div></div></div>
+<header>
+  <div class="logo">Wolf<span>Signals</span></div>
+  <div class="hright">
+    <div class="live"><div class="ld"></div>EN VIVO</div>
+    <div class="excl">SOLO SUSCRIPTORES</div>
+    <div class="ui" id="ui">Conectando...</div>
+  </div>
+</header>
+<div class="disc"><p><b>Herramienta educativa WolfMindset.</b> Señales calculadas con indicadores tecnicos — alta probabilidad pero sin garantia de resultado. Usa siempre stop-loss. El trading apalancado puede suponer perdida total del capital.</p></div>
+<main>
+  <div class="tfbar">
+    <span class="tfl">TEMPORALIDAD:</span>
+    <div class="tfbs">
+      <button class="tfb" id="tf15m" onclick="chTF('15m')">15M</button>
+      <button class="tfb on" id="tf1h" onclick="chTF('1h')">1H</button>
+      <button class="tfb" id="tf4h" onclick="chTF('4h')">4H</button>
+    </div>
+    <button class="rfb" onclick="fetchAll()">ACTUALIZAR</button>
+    <span class="lu" id="lu">Cargando...</span>
+  </div>
+  <div class="errb" id="eb2"><p id="em">Error.</p></div>
+  <div class="cg" id="cg"></div>
+  <div class="ovs"><div class="st">RESUMEN DE MERCADO</div><div class="og" id="og"></div></div>
+  <div class="hs2"><div class="st">ULTIMAS SENALES</div><div id="hl"></div></div>
+</main>
+<script>
+var ASSETS=[
+  {sym:'HYPE',cg:'hyperliquid',name:'Hyperliquid',color:'#ce93d8'},
+  {sym:'ETH',cg:'ethereum',name:'Ethereum',color:'#60a5fa'},
+  {sym:'BNB',cg:'binancecoin',name:'BNB Chain',color:'#E8C96D'}
+];
+var TFD={'15m':1,'1h':1,'4h':7};
+var tf='1h';
+var hist=[];
+var prevSig={};
+var st={};
+
+function getOHLC(id,days,cb){
+  var url='https://api.coingecko.com/api/v3/coins/'+id+'/ohlc?vs_currency=usd&days='+days;
+  var xhr=new XMLHttpRequest();
+  xhr.open('GET',url);
+  xhr.onreadystatechange=function(){
+    if(xhr.readyState===4){
+      if(xhr.status===200){try{cb(null,JSON.parse(xhr.responseText));}catch(e){cb(e);}}
+      else{cb(new Error('Status '+xhr.status));}
+    }
+  };
+  xhr.send();
+}
+
+function getPrice(ids,cb){
+  var url='https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd&include_24hr_change=true';
+  var xhr=new XMLHttpRequest();
+  xhr.open('GET',url);
+  xhr.onreadystatechange=function(){
+    if(xhr.readyState===4){
+      if(xhr.status===200){try{cb(null,JSON.parse(xhr.responseText));}catch(e){cb(e);}}
+      else{cb(new Error('Status '+xhr.status));}
+    }
+  };
+  xhr.send();
+}
+
+function rsi(c,p){
+  p=p||14;
+  if(c.length<p+1)return 50;
+  var g=0,l=0,i;
+  for(i=c.length-p;i<c.length;i++){var d=c[i]-c[i-1];if(d>0)g+=d;else l-=d;}
+  var rs=(g/p)/((l/p)||0.001);
+  return 100-100/(1+rs);
+}
+function ema(c,p){
+  if(c.length<p)return c[c.length-1];
+  var k=2/(p+1),e=0,i;
+  for(i=0;i<p;i++)e+=c[i];e=e/p;
+  for(i=p;i<c.length;i++)e=c[i]*k+e*(1-k);
+  return e;
+}
+function macdCalc(c){
+  if(c.length<30)return{bull:false,bear:false,v:0};
+  var e12=ema(c,12),e26=ema(c,26),v=e12-e26;
+  var pe12=ema(c.slice(0,c.length-1),12),pe26=ema(c.slice(0,c.length-1),26),pv=pe12-pe26;
+  return{bull:v>0&&v>pv,bear:v<0&&v<pv,v:v};
+}
+function activity(d){
+  var rgs=[],i;
+  for(i=0;i<d.length;i++)rgs.push((d[i][2]-d[i][3])/d[i][1]);
+  var avg=0,j;
+  var start=Math.max(0,rgs.length-20);
+  for(j=start;j<rgs.length;j++)avg+=rgs[j];
+  avg=avg/(rgs.length-start);
+  return(rgs[rgs.length-1]||avg)/avg;
+}
+
+function calcSig(d,price,ch){
+  var c=[],i;
+  for(i=0;i<d.length;i++)c.push(d[i][4]);
+  var r=rsi(c),e20=ema(c,20),e50=ema(c,Math.min(50,c.length));
+  var mc=macdCalc(c),vo=activity(d);
+  var score=0,rd='n',ed='n',md='n',vd='n',td='n';
+  if(r<32){score+=1.8;rd='b';}else if(r<42){score+=0.8;rd='b';}
+  else if(r>68){score-=1.8;rd='r';}else if(r>58){score-=0.8;rd='r';}
+  if(price>e20&&e20>e50){score+=1.2;ed='b';}else if(price<e20&&e20<e50){score-=1.2;ed='r';}
+  else if(price>e20){score+=0.4;ed='b';}else if(price<e20){score-=0.4;ed='r';}
+  if(mc.bull){score+=1;md='b';}else if(mc.bear){score-=1;md='r';}
+  else if(mc.v>0){score+=0.3;md='b';}else{score-=0.3;md='r';}
+  if(vo>1.4&&score>0){score+=0.5;vd='b';}else if(vo>1.4&&score<0){score-=0.5;vd='r';}else if(vo>1.2)vd='b';
+  if(ch>3&&score>0){score+=0.5;td='b';}else if(ch<-3&&score<0){score-=0.5;td='r';}
+  else if(ch>0)td='b';else if(ch<0)td='r';
+  var conf=Math.min(Math.round(Math.abs(score)/5*100),94);
+  var dir=score>=1.5?'LARGO':score<=-1.5?'CORTO':'ESPERAR';
+  return{dir:dir,conf:conf,score:score,r:r.toFixed(1),rd:rd,e20:e20.toFixed(2),e50:e50.toFixed(2),ed:ed,mb:mc.bull,mr:mc.bear,md:md,vo:vo.toFixed(2),vd:vd,ch:ch,td:td,price:price};
+}
+
+function cls(d){return d==='LARGO'?'long':d==='CORTO'?'short':'wait';}
+function ico(d){return d==='LARGO'?'&#x1F7E2;':d==='CORTO'?'&#x1F534;':'&#x26AA;';}
+function fp(p){return p>=1000?'$'+parseFloat(p.toFixed(2)).toLocaleString('en'):p>=1?'$'+p.toFixed(3):'$'+p.toFixed(5);}
+function fc(c){return(c>=0?'+':'')+c.toFixed(2)+'%';}
+function dc(d){return d==='b'?'b':d==='r'?'r':'n';}
+function pips(s,max,pos){
+  var n=Math.min(Math.round(Math.abs(s)/max*5),5),h='',i;
+  for(i=0;i<5;i++)h+='<div class="pip '+(i<n?(pos?'g':'ro'):'e')+'"></div>';
+  return h;
+}
+
+function renderCard(a,sig){
+  var c=cls(sig.dir),cw=sig.conf,cc=sig.ch>=0?'pos':'neg';
+  var ed=sig.ed==='b'?'ALCISTA':sig.ed==='r'?'BAJISTA':'LATERAL';
+  var md=sig.mb?'CRUCE ALZA':sig.mr?'CRUCE BAJA':sig.md==='b'?'POS +':'NEG';
+  var vt=parseFloat(sig.vo)>1.3?'ALTA x'+sig.vo:'NORMAL x'+sig.vo;
+  return '<div class="sc '+c+'">'+
+    '<div class="ch2"><div><div class="asym" style="color:'+a.color+'">'+a.sym+'</div><div class="aname">'+a.name.toUpperCase()+' - '+tf.toUpperCase()+'</div></div>'+
+    '<div class="sb"><div class="sico">'+ico(sig.dir)+'</div><div class="sl">'+sig.dir+'</div><div class="ss">'+sig.conf+'% CONFIANZA</div></div></div>'+
+    '<div class="cp2"><span class="pv">'+fp(sig.price)+'</span><span class="pc '+cc+'">'+fc(sig.ch)+' 24H</span></div>'+
+    '<div class="ci">'+
+    '<div class="ir"><span class="in2">RSI 14</span><span class="iv '+dc(sig.rd)+'">'+sig.r+(sig.rd==='b'?' AL':sig.rd==='r'?' BA':'')+'</span><div class="ips">'+pips(parseFloat(sig.r),100,sig.rd!=='r')+'</div></div>'+
+    '<div class="ir"><span class="in2">EMA 20/50</span><span class="iv '+dc(sig.ed)+'">'+ed+'</span><div class="ips">'+pips(Math.abs(sig.score),5,sig.ed!=='r')+'</div></div>'+
+    '<div class="ir"><span class="in2">MACD</span><span class="iv '+dc(sig.md)+'">'+md+'</span><div class="ips">'+pips(Math.abs(sig.score),5,sig.md!=='r')+'</div></div>'+
+    '<div class="ir"><span class="in2">ACTIVIDAD</span><span class="iv '+(parseFloat(sig.vo)>1.3?'b':'n')+'">'+vt+'</span><div class="ips">'+pips(parseFloat(sig.vo),3,true)+'</div></div>'+
+    '<div class="ir"><span class="in2">TENDENCIA 24H</span><span class="iv '+dc(sig.td)+'">'+fc(sig.ch)+'</span><div class="ips">'+pips(Math.abs(sig.ch),10,sig.td!=='r')+'</div></div>'+
+    '</div>'+
+    '<div class="cf"><div class="cbw"><div class="cbl">CONFLUENCIA TOTAL</div><div class="cb"><div class="cbf" style="width:'+cw+'%"></div></div></div><div class="cpc">'+cw+'%</div></div>'+
+    '</div>';
+}
+
+function renderOv(){
+  var v=[],k;
+  for(k in st)v.push(st[k]);
+  if(!v.length)return '';
+  var lg=0,sh=0,ac=0,i;
+  for(i=0;i<v.length;i++){if(v[i].s.dir==='LARGO')lg++;if(v[i].s.dir==='CORTO')sh++;ac+=v[i].s.conf;}
+  ac=Math.round(ac/v.length);
+  var bt=v[0];for(i=1;i<v.length;i++)if(v[i].s.conf>bt.s.conf)bt=v[i];
+  return '<div class="oi"><div class="ov" style="color:#00e676">'+lg+'</div><div class="ol">SENALES LARGO</div></div>'+
+    '<div class="oi"><div class="ov" style="color:#ff1744">'+sh+'</div><div class="ol">SENALES CORTO</div></div>'+
+    '<div class="oi"><div class="ov">'+ac+'%</div><div class="ol">CONFIANZA MEDIA</div></div>'+
+    '<div class="oi"><div class="ov" style="color:#F7931A">'+(bt?bt.a.sym:'--')+'</div><div class="ol">MEJOR SENAL</div></div>';
+}
+
+function chkHist(a,s){
+  var p=prevSig[a.sym];
+  if(p&&p!==s.dir&&s.dir!=='ESPERAR'){
+    var now=new Date();
+    var t=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+    hist.unshift({t:t,sym:a.sym,dir:s.dir,conf:s.conf});
+    if(hist.length>8)hist.pop();
+  }
+  prevSig[a.sym]=s.dir;
+}
+
+function renderHist(){
+  if(!hist.length)return '<div style="font-size:9px;color:#333;padding:10px 0;text-align:center;">Las nuevas senales apareceran aqui en tiempo real</div>';
+  var h='',i;
+  for(i=0;i<hist.length;i++){
+    var x=hist[i];
+    h+='<div class="hrow"><span class="ht">'+x.t+'</span><span class="ha">'+x.sym+'</span><span class="hs '+(x.dir==='LARGO'?'l':'s')+'">'+x.dir+'</span><span class="hr3">Confluencia '+x.conf+'%</span><span class="hres">ABIERTA</span></div>';
+  }
+  return h;
+}
+
+var pending=0;
+var results={};
+
+function fetchAll(){
+  var days=TFD[tf];
+  document.getElementById('eb2').style.display='none';
+  var ids=ASSETS.map(function(a){return a.cg;}).join(',');
+  pending=ASSETS.length;
+  results={};
+
+  getPrice(ids,function(err,prices){
+    if(err){showError('Error cargando precios: '+err.message);return;}
+    var i;
+    for(i=0;i<ASSETS.length;i++){
+      (function(a){
+        getOHLC(a.cg,days,function(e2,ohlc){
+          if(e2){showError('Error cargando OHLC '+a.sym+': '+e2.message);return;}
+          var pd=prices[a.cg];
+          if(!pd){showError('Sin precio para '+a.sym);return;}
+          var sig=calcSig(ohlc,pd.usd,pd.usd_24h_change);
+          chkHist(a,sig);
+          st[a.sym]={a:a,s:sig};
+          results[a.sym]=renderCard(a,sig);
+          pending--;
+          if(pending===0)renderAll();
+        });
+      })(ASSETS[i]);
+    }
+  });
+}
+
+function renderAll(){
+  var html='',i;
+  for(i=0;i<ASSETS.length;i++){
+    if(results[ASSETS[i].sym])html+=results[ASSETS[i].sym];
+  }
+  document.getElementById('cg').innerHTML=html;
+  document.getElementById('og').innerHTML=renderOv();
+  document.getElementById('hl').innerHTML=renderHist();
+  var now=new Date();
+  var t=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2)+':'+('0'+now.getSeconds()).slice(-2);
+  document.getElementById('lu').textContent='Actualizado: '+t;
+  document.getElementById('ui').textContent='Proximo refresco en 5 min';
+  document.getElementById('lo').classList.add('h');
+}
+
+function showError(msg){
+  var eb=document.getElementById('eb2');
+  eb.style.display='block';
+  document.getElementById('em').innerHTML='Error conectando con la API de precios.<br>Verifica tu conexion e intentalo de nuevo.<br><small style="color:#333">'+msg+'</small>';
+  document.getElementById('ui').textContent='Error - reintentando en 30s';
+  document.getElementById('lo').classList.add('h');
+  setTimeout(fetchAll,30000);
+}
+
+function chTF(t){
+  tf=t;
+  var bs=document.querySelectorAll('.tfb'),i;
+  for(i=0;i<bs.length;i++)bs[i].classList.remove('on');
+  document.getElementById('tf'+t).classList.add('on');
+  st={};
+  fetchAll();
+}
+
+fetchAll();
+setInterval(fetchAll,5*60*1000);
+</script>
+</body>
+</html>
